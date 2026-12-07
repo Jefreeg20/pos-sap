@@ -1,0 +1,151 @@
+{
+  "_version": "1.49.0",
+  "sap.app": {
+    "id": "pos.sap",
+    "type": "application",
+    "title": "POS SAP Business One",
+    "description": "Punto de venta estilo Fiori / SAP B1 Web Client",
+    "applicationVersion": { "version": "1.0.1" },
+    "i18n": "i18n/i18n.properties"
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true },
+    "fullWidth": true
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "pos.sap.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.f": {},
+        "sap.tnt": {},
+        "sap.ui.layout": {},
+        "sap.ui.core": {}
+      }
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "pos.sap.i18n.i18n" }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "pos.sap.view",
+        "controlId": "appNav",
+        "controlAggregation": "pages",
+        "async": true,
+        "bypassed": { "target": "login" }
+      },
+      "routes": [
+        { "pattern": "", "name": "login", "target": "login" },
+        { "pattern": "home", "name": "home", "target": ["main", "home"] },
+        { "pattern": "pos", "name": "pos", "target": ["main", "pos"] },
+        { "pattern": "cash", "name": "cash", "target": ["main", "cash"] },
+        { "pattern": "payments", "name": "payments", "target": ["main", "payments"] },
+        { "pattern": "returns", "name": "returns", "target": ["main", "returns"] },
+        { "pattern": "inventory", "name": "inventory", "target": ["main", "inventory"] },
+        { "pattern": "documents", "name": "documents", "target": ["main", "documents"] },
+        { "pattern": "integration", "name": "integration", "target": ["main", "integration"] },
+        { "pattern": "ticket/{id}", "name": "ticket", "target": ["main", "ticket"] }
+      ],
+      "targets": {
+        "login": {
+          "viewId": "login",
+          "viewName": "Login",
+          "viewLevel": 0,
+          "controlId": "appNav",
+          "controlAggregation": "pages"
+        },
+        "main": {
+          "viewId": "main",
+          "viewName": "Main",
+          "viewLevel": 1,
+          "controlId": "appNav",
+          "controlAggregation": "pages"
+        },
+        "home": {
+          "viewId": "home",
+          "viewName": "Home",
+          "viewLevel": 2,
+          "parent": "main",
+          "controlId": "mainNav",
+          "controlAggregation": "pages"
+        },
+        "pos": {
+          "viewId": "pos",
+          "viewName": "POS",
+          "viewLevel": 2,
+          "parent": "main",
+          "controlId": "mainNav",
+          "controlAggregation": "pages"
+        },
+        "cash": {
+          "viewId": "cash",
+          "viewName": "Cash",
+          "viewLevel": 2,
+          "parent": "main",
+          "controlId": "mainNav",
+          "controlAggregation": "pages"
+        },
+        "payments": {
+          "viewId": "payments",
+          "viewName": "Payments",
+          "viewLevel": 2,
+          "parent": "main",
+          "controlId": "mainNav",
+          "controlAggregation": "pages"
+        },
+        "returns": {
+          "viewId": "returns",
+          "viewName": "Returns",
+          "viewLevel": 2,
+          "parent": "main",
+          "controlId": "mainNav",
+          "controlAggregation": "pages"
+        },
+        "inventory": {
+          "viewId": "inventory",
+          "viewName": "Inventory",
+          "viewLevel": 2,
+          "parent": "main",
+          "controlId": "mainNav",
+          "controlAggregation": "pages"
+        },
+        "documents": {
+          "viewId": "documents",
+          "viewName": "Documents",
+          "viewLevel": 2,
+          "parent": "main",
+          "controlId": "mainNav",
+          "controlAggregation": "pages"
+        },
+        "integration": {
+          "viewId": "integration",
+          "viewName": "Integration",
+          "viewLevel": 2,
+          "parent": "main",
+          "controlId": "mainNav",
+          "controlAggregation": "pages"
+        },
+        "ticket": {
+          "viewId": "ticket",
+          "viewName": "Ticket",
+          "viewLevel": 3,
+          "parent": "main",
+          "controlId": "mainNav",
+          "controlAggregation": "pages"
+        }
+      }
+    }
+  }
+}

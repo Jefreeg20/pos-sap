@@ -1,0 +1,481 @@
+/* =========================================================
+   POS SAP B1 Web Client — Fiori Horizon + responsive
+   ========================================================= */
+
+:root {
+  --b1-bg: #f5f6f7;
+  --b1-surface: #ffffff;
+  --b1-border: #e5e5e5;
+  --b1-blue: #0070f2;
+  --b1-blue-dark: #0057d2;
+  --b1-text: #1d2d3e;
+  --b1-muted: #556b82;
+  --b1-shell: #ffffff;
+  --b1-radius: 0.5rem;
+  --b1-shadow: 0 0.125rem 0.5rem rgba(34, 53, 72, 0.08);
+}
+
+html, body, #content, #container {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.b1ToolPage,
+.b1ToolPage > .sapTntToolPageContentWrapper,
+.b1MainContent {
+  height: 100%;
+}
+
+.b1MainContent {
+  background: var(--b1-bg);
+}
+
+/* Shell */
+.b1ToolPage .sapFShellBar {
+  background: var(--b1-shell) !important;
+  border-bottom: 1px solid var(--b1-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.b1ToolPage .sapTntSideNavigation {
+  border-right: 1px solid var(--b1-border);
+}
+
+.b1Page {
+  background: var(--b1-bg) !important;
+}
+
+.b1Page > section,
+.b1Page .sapMPageEnableScrolling {
+  background: var(--b1-bg);
+}
+
+.b1PageHeader {
+  background: var(--b1-surface) !important;
+  border-bottom: 1px solid var(--b1-border);
+  min-height: 2.75rem;
+}
+
+.b1ContentPad {
+  padding: 1rem 1.25rem 1.5rem;
+  max-width: 1400px;
+  box-sizing: border-box;
+}
+
+.b1PanelCard {
+  background: var(--b1-surface);
+  border: 1px solid var(--b1-border);
+  border-radius: var(--b1-radius);
+  box-shadow: var(--b1-shadow);
+  overflow: hidden;
+}
+
+.b1Hero {
+  background: linear-gradient(120deg, #0070f2 0%, #0057d2 55%, #1b2a3a 100%);
+  color: #fff;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--b1-shadow);
+}
+
+.b1Hero .sapMTitle,
+.b1Hero .sapMText {
+  color: #fff !important;
+}
+
+.b1HeroMeta {
+  opacity: 0.9;
+  font-size: 0.875rem;
+}
+
+/* Login */
+.b1LoginPage {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.16), transparent 28%),
+    linear-gradient(145deg, #0a6ed1 0%, #0854a0 40%, #1b2a3a 100%) !important;
+}
+
+.b1LoginCard {
+  width: min(420px, calc(100vw - 2rem)) !important;
+  background: var(--b1-surface);
+  border-radius: 0.875rem;
+  box-shadow: 0 1.25rem 2.75rem rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.b1LoginBrand {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--b1-border);
+  background: linear-gradient(180deg, #fff, #f7f9fc);
+}
+
+/* Launchpad tiles */
+.b1TileGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.b1TileGrid .sapMGT {
+  margin: 0 !important;
+  box-shadow: var(--b1-shadow) !important;
+  border-radius: 0.5rem !important;
+}
+
+.b1Total {
+  color: var(--b1-blue) !important;
+  font-weight: 700 !important;
+}
+
+/* Cantidad del carrito (−  N  +) */
+.b1QtyControl {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 7.25rem;
+  height: 2rem;
+  border: 1px solid #d9d9d9;
+  border-radius: 0.5rem;
+  background: #fff;
+  overflow: hidden;
+}
+
+.b1QtyControl:hover {
+  border-color: var(--b1-blue);
+}
+
+.b1QtyBtn.sapMBtn {
+  min-width: 2rem !important;
+  height: 2rem !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.b1QtyBtn .sapMBtnInner {
+  min-width: 2rem !important;
+  height: 2rem !important;
+  padding: 0 !important;
+  border: none !important;
+  background: #f5f6f7 !important;
+}
+
+.b1QtyBtn:hover .sapMBtnInner,
+.b1QtyBtn:focus .sapMBtnInner {
+  background: #e8f1ff !important;
+}
+
+.b1QtyBtn .sapUiIcon {
+  color: var(--b1-blue) !important;
+  font-size: 0.85rem !important;
+  line-height: 2rem !important;
+}
+
+.b1QtyValue {
+  min-width: 2.25rem;
+  text-align: center !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  color: var(--b1-text) !important;
+  line-height: 2rem;
+  padding: 0 0.15rem;
+}
+
+.b1CartTable .sapMListTblCell {
+  vertical-align: middle !important;
+}
+
+.b1CartTable .b1CartLineTotal {
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+.b1CartTable .sapMText {
+  white-space: nowrap !important;
+}
+
+/* POS layout */
+.b1PosLayout {
+  display: flex !important;
+  height: calc(100vh - 7.25rem);
+  min-height: 360px;
+  background: var(--b1-bg);
+  gap: 0;
+}
+
+.b1PosCatalog,
+.b1PosCart {
+  background: var(--b1-surface);
+  border: 1px solid var(--b1-border);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.b1PosCatalog {
+  flex: 1 1 58%;
+  width: 58%;
+  display: flex;
+  flex-direction: column;
+}
+
+.b1PosCart {
+  flex: 1 1 42%;
+  width: 42%;
+  display: flex;
+  flex-direction: column;
+  border-left: none;
+}
+
+.b1PosCatalog .sapMScrollCont,
+.b1PosCart .sapMList,
+.b1PosCart .sapMTable {
+  flex: 1 1 auto;
+}
+
+.b1CartFooter {
+  border-top: 1px solid var(--b1-border);
+  padding: 0.75rem 1rem 1rem;
+  background: #fafbfc;
+  flex: 0 0 auto;
+}
+
+.productGrid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+  padding: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.productCard {
+  border: 1px solid #d9d9d9;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  min-height: 7rem;
+}
+
+.productCard:hover {
+  border-color: var(--b1-blue);
+  box-shadow: 0 0 0 1px var(--b1-blue);
+  transform: translateY(-1px);
+}
+
+.productCard:active {
+  transform: translateY(0);
+}
+
+.productCard .sku { font-size: 0.75rem; color: #6a6d70; }
+.productCard .name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0.35rem 0;
+  min-height: 2.4em;
+  color: var(--b1-text);
+}
+.productCard .price {
+  color: var(--b1-blue);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+.productCard .stock {
+  font-size: 0.75rem;
+  color: var(--b1-muted);
+  margin-top: 0.25rem;
+}
+
+/* Mobile POS tabs helper */
+.b1PosTabs {
+  display: none;
+  padding: 0.5rem;
+  background: var(--b1-surface);
+  border-bottom: 1px solid var(--b1-border);
+}
+
+.b1PosTabs .sapMSegB {
+  width: 100%;
+}
+
+/* Forms / tables polish */
+.b1Page .sapMPanel {
+  border-radius: var(--b1-radius);
+  overflow: hidden;
+}
+
+.b1Page .sapMListTbl,
+.b1Page .sapMTable {
+  background: var(--b1-surface);
+}
+
+/* Ticket */
+.ticketPage { background: #dfe3e8 !important; }
+.ticketPaper,
+.ticket80 {
+  width: 80mm;
+  max-width: min(80mm, calc(100vw - 1.5rem));
+  margin: 1.25rem auto;
+  background: #fff;
+  padding: 10px 8px 14px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #111;
+  box-shadow: 0 8px 24px rgba(0,0,0,.15);
+}
+.ticketPaper .center { text-align: center; }
+.ticketPaper .bold { font-weight: 700; }
+.ticketPaper .muted { color: #444; font-size: 10px; }
+.ticketPaper .brand { font-size: 14px; font-weight: 700; }
+.ticketPaper .title { font-size: 12px; }
+.ticketPaper .docnum { font-size: 13px; margin: 4px 0 6px; }
+.ticketPaper .sap-docnum { font-size: 15px; margin: 2px 0 8px; letter-spacing: 0.5px; }
+.ticketPaper .line { border-top: 1px dashed #777; margin: 7px 0; }
+.ticketPaper .row { display: flex; justify-content: space-between; gap: 8px; }
+.ticketPaper .row.total { font-size: 14px; font-weight: 700; margin-top: 4px; }
+.ticketPaper table.items { width: 100%; border-collapse: collapse; }
+.ticketPaper td { vertical-align: top; padding: 1px 0; }
+.ticketPaper td.right { text-align: right; white-space: nowrap; }
+.ticketPaper .item-name { font-weight: 600; padding-top: 4px; }
+.ticketPaper .barcode {
+  font-family: "Libre Barcode 39", "Courier New", monospace;
+  font-size: 28px;
+  text-align: center;
+  letter-spacing: 2px;
+  margin: 6px 0 0;
+}
+.ticketPaper .ticket-cut {
+  height: 8px;
+  margin: 0 0 6px;
+  background: radial-gradient(circle at 4px 4px, transparent 3px, #dfe3e8 3.5px) left center / 10px 8px repeat-x;
+}
+.ticketPaper .ticket-cut.bottom { margin: 8px 0 0; }
+
+@media print {
+  @page { size: 80mm auto; margin: 0; }
+  html, body { width: 80mm; margin: 0 !important; background: #fff !important; overflow: visible !important; }
+  body * { visibility: hidden; }
+  .ticketPaper, .ticketPaper * { visibility: visible; }
+  .ticketPaper {
+    position: absolute; left: 0; top: 0; width: 80mm;
+    box-shadow: none; margin: 0; padding: 4mm 3mm;
+  }
+  .ticket-cut, .no-print { display: none !important; }
+}
+
+/* ========== RESPONSIVE ========== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .b1ContentPad {
+    padding: 0.875rem 1rem 1.25rem;
+  }
+
+  .b1PosLayout {
+    height: calc(100vh - 6.75rem);
+  }
+
+  .productGrid {
+    grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+}
+
+/* Mobile / small tablet: stack POS, compact shell */
+@media (max-width: 900px) {
+  .b1PosTabs {
+    display: block;
+  }
+
+  .b1PosLayout {
+    flex-direction: column !important;
+    height: auto;
+    min-height: calc(100vh - 8.5rem);
+  }
+
+  .b1PosCatalog,
+  .b1PosCart {
+    width: 100% !important;
+    flex: none !important;
+    border-left: 1px solid var(--b1-border);
+  }
+
+  .b1PosCatalog {
+    min-height: 46vh;
+  }
+
+  .b1PosCart {
+    min-height: 48vh;
+    border-top: none;
+  }
+
+  /* toggle panes via classes set by controller */
+  .b1PosLayout.mode-cart .b1PosCatalog { display: none !important; }
+  .b1PosLayout.mode-catalog .b1PosCart { display: none !important; }
+
+  .b1PosCatalog.mode-hidden,
+  .b1PosCart.mode-hidden {
+    display: none !important;
+  }
+
+  .b1Hero {
+    padding: 1rem;
+    border-radius: 0.625rem;
+  }
+
+  .b1TileGrid .sapMGT {
+    width: calc(50% - 0.4rem) !important;
+  }
+
+  .b1PageHeader .sapMTitle {
+    font-size: 1rem !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .b1LoginCard {
+    width: calc(100vw - 1.25rem) !important;
+    border-radius: 0.75rem;
+  }
+
+  .b1ContentPad {
+    padding: 0.75rem;
+  }
+
+  .b1TileGrid .sapMGT {
+    width: 100% !important;
+  }
+
+  .productGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .b1CartFooter .sapMBtn {
+    height: 2.5rem;
+  }
+
+  .b1PosLayout {
+    min-height: calc(100vh - 7.5rem);
+  }
+
+  .b1PosCatalog,
+  .b1PosCart {
+    min-height: calc(100vh - 10.5rem);
+  }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .productGrid {
+    grid-template-columns: 1fr;
+  }
+}

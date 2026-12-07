@@ -1,0 +1,18 @@
+---
+applications:
+  - name: pos-sap
+    path: backend
+    memory: 256M
+    disk_quota: 512M
+    instances: 1
+    random-route: true
+    buildpacks:
+      - go_buildpack
+    env:
+      GOVERSION: go1.22
+      # Fallback SQLite si no hay MySQL (datos efímeros en CF)
+      SQLITE_PATH: pos_sap.db
+      B1_ENABLED: "false"
+      # JWT_SECRET: cámbialo en producción / con cf set-env
+    # services:
+    #   - pos-sap-mysql

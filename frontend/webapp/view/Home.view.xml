@@ -1,0 +1,132 @@
+<mvc:View
+  controllerName="pos.sap.controller.Home"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:l="sap.ui.layout"
+  displayBlock="true"
+  height="100%">
+  <Page title="Inicio" class="b1Page" showNavButton="false">
+    <content>
+      <VBox class="b1ContentPad">
+        <VBox class="b1Hero">
+          <HBox justifyContent="SpaceBetween" alignItems="Start" wrap="Wrap" width="100%">
+            <VBox>
+              <Title text="POS Web Client" level="H2" titleStyle="H3"/>
+              <Text text="SAP Business One · Company SBOWI" class="b1HeroMeta sapUiTinyMarginTop"/>
+            </VBox>
+            <ObjectStatus
+              class="sapUiTinyMarginTop"
+              text="{= ${app>/cashSession} ? 'Caja abierta' : 'Caja cerrada' }"
+              state="{= ${app>/cashSession} ? 'Success' : 'Error' }"
+              inverted="true"/>
+          </HBox>
+          <Text
+            class="sapUiSmallMarginTop b1HeroMeta"
+            text="{= 'Hola, ' + (${app>/user/fullName} || 'usuario') + '. Siga el flujo operativo del día.' }"/>
+        </VBox>
+
+        <Panel headerText="Flujo del día (obligatorio)" class="sapUiTinyMarginBottom" backgroundDesign="Solid">
+          <HBox wrap="Wrap" class="sapUiSmallMargin" alignItems="Center">
+            <ObjectStatus class="sapUiTinyMarginEnd sapUiTinyMarginBottom"
+              text="1. Abrir caja"
+              state="{= ${app>/cashSession} ? 'Success' : 'Warning' }"
+              inverted="true"/>
+            <ObjectStatus class="sapUiTinyMarginEnd sapUiTinyMarginBottom"
+              text="2. Cobrar venta"
+              state="{= ${dash>/todayInvoices} > 0 ? 'Success' : 'None' }"
+              inverted="true"/>
+            <ObjectStatus class="sapUiTinyMarginEnd sapUiTinyMarginBottom"
+              text="3. Devolución (NC)"
+              state="None"
+              inverted="true"/>
+            <ObjectStatus class="sapUiTinyMarginBottom"
+              text="4. Cerrar caja"
+              state="{= ${app>/cashSession} ? 'Warning' : 'Success' }"
+              inverted="true"/>
+          </HBox>
+          <HBox class="sapUiSmallMargin" wrap="Wrap">
+            <Button text="{= ${app>/cashSession} ? 'Ir al POS / Cobrar' : '1) Abrir caja ahora' }"
+              type="Emphasized"
+              icon="{= ${app>/cashSession} ? 'sap-icon://cart-3' : 'sap-icon://unlocked' }"
+              press=".onStartFlow"
+              class="sapUiTinyMarginEnd sapUiTinyMarginBottom"/>
+            <Button text="2) Cobrar" icon="sap-icon://sales-order" press=".onGoPOS"
+              enabled="{= !!${app>/cashSession} }" class="sapUiTinyMarginEnd sapUiTinyMarginBottom"/>
+            <Button text="3) Devolución" icon="sap-icon://undo" press=".onGoReturns"
+              enabled="{= !!${app>/cashSession} }" class="sapUiTinyMarginEnd sapUiTinyMarginBottom"/>
+            <Button text="4) Cerrar caja" icon="sap-icon://locked" type="Reject" press=".onGoCash"
+              enabled="{= !!${app>/cashSession} }" class="sapUiTinyMarginBottom"/>
+          </HBox>
+          <MessageStrip
+            visible="{= !${app>/cashSession} }"
+            text="Debe abrir caja antes de vender, cobrar o devolver."
+            type="Warning" showIcon="true" class="sapUiSmallMargin"/>
+          <MessageStrip
+            text="{= ${dash>/b1Enabled} ? ('SAP B1 SL: ' + (${dash>/b1Ok} ? 'conectado · ' + ${dash>/b1Company} : 'configurado · probar sync')) : 'SAP B1 SL deshabilitado' }"
+            type="{= ${dash>/b1Ok} ? 'Success' : 'Information' }"
+            showIcon="true" class="sapUiSmallMargin"/>
+        </Panel>
+
+        <Title text="Aplicaciones" level="H4" class="sapUiTinyMarginBottom"/>
+
+        <l:Grid defaultSpan="L3 M6 S12" hSpacing="0.75" vSpacing="0.75" class="b1TileGrid">
+          <GenericTile header="Punto de venta" subheader="Factura de deudores"
+            frameType="OneByOne" press="onGoPOS">
+            <TileContent footer="Operación">
+              <ImageContent src="sap-icon://cart-3"/>
+            </TileContent>
+          </GenericTile>
+
+          <GenericTile header="Ventas hoy" subheader="Facturas deudor"
+            frameType="OneByOne" press="onGoDocuments">
+            <TileContent>
+              <NumericContent value="{dash>/todayInvoices}" scale="docs" valueColor="Good" withMargins="false"/>
+            </TileContent>
+          </GenericTile>
+
+          <GenericTile header="Monto del día" subheader="Total facturado"
+            frameType="OneByOne" press="onGoDocuments">
+            <TileContent>
+              <NumericContent value="{dash>/todayAmount}" scale="CLP" valueColor="Neutral" withMargins="false"/>
+            </TileContent>
+          </GenericTile>
+
+          <GenericTile header="Pagos recibidos" subheader="Hoy"
+            frameType="OneByOne" press="onGoPayments">
+            <TileContent>
+              <NumericContent value="{dash>/todayPayments}" valueColor="Neutral" withMargins="false"/>
+            </TileContent>
+          </GenericTile>
+
+          <GenericTile header="Caja" subheader="Apertura / cierre"
+            frameType="OneByOne" press="onGoCash">
+            <TileContent footer="{= ${app>/cashSession} ? 'Sesión abierta' : 'Sin sesión' }">
+              <ImageContent src="sap-icon://money-bills"/>
+            </TileContent>
+          </GenericTile>
+
+          <GenericTile header="Devoluciones" subheader="Nota de crédito"
+            frameType="OneByOne" press="onGoReturns">
+            <TileContent footer="Stock + NC">
+              <ImageContent src="sap-icon://undo"/>
+            </TileContent>
+          </GenericTile>
+
+          <GenericTile header="Inventario" subheader="Apertura de stock"
+            frameType="OneByOne" press="onGoInventory">
+            <TileContent>
+              <NumericContent value="{dash>/lowStock}" scale="bajo" valueColor="Critical" withMargins="false"/>
+            </TileContent>
+          </GenericTile>
+
+          <GenericTile header="Integración B1" subheader="Service Layer"
+            frameType="OneByOne" press="onGoIntegration">
+            <TileContent footer="SBOWI">
+              <ImageContent src="sap-icon://connected"/>
+            </TileContent>
+          </GenericTile>
+        </l:Grid>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

@@ -1,0 +1,112 @@
+<mvc:View
+  controllerName="pos.sap.controller.POS"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true"
+  height="100%">
+  <Page title="Punto de venta" class="b1Page sapUiNoContentPadding">
+    <customHeader>
+      <OverflowToolbar class="b1PageHeader">
+        <Title text="Punto de venta"/>
+        <ToolbarSpacer/>
+        <ObjectStatus
+          class="sapUiTinyMarginEnd"
+          text="{app>/b1Live/label}"
+          state="{app>/b1Live/state}"
+          inverted="true"/>
+        <ObjectStatus
+          text="{= ${app>/cashSession} ? ('Caja · ' + ${app>/cashSession/registerName}) : 'Sin caja' }"
+          state="{= ${app>/cashSession} ? 'Success' : 'Warning' }"
+          inverted="true"/>
+      </OverflowToolbar>
+    </customHeader>
+
+    <content>
+      <VBox width="100%" height="100%">
+        <HBox class="b1PosTabs" justifyContent="Center" width="100%">
+          <SegmentedButton id="posMode" selectedKey="catalog" selectionChange=".onPosModeChange" width="100%">
+            <items>
+              <SegmentedButtonItem key="catalog" text="Productos" icon="sap-icon://product"/>
+              <SegmentedButtonItem key="cart" text="Carrito" icon="sap-icon://cart"/>
+            </items>
+          </SegmentedButton>
+        </HBox>
+
+        <HBox id="posLayout" width="100%" height="100%" renderType="Bare" class="b1PosLayout mode-catalog">
+          <VBox id="posCatalog" width="58%" height="100%" class="b1PosCatalog">
+            <OverflowToolbar>
+              <SearchField width="100%" liveChange=".onSearchProduct" search=".onSearchProduct"
+                placeholder="Buscar producto, SKU o código"/>
+            </OverflowToolbar>
+            <ScrollContainer height="100%" vertical="true" horizontal="false">
+              <HBox id="productBox" class="productGrid" wrap="Wrap" renderType="Bare"/>
+            </ScrollContainer>
+          </VBox>
+
+          <VBox id="posCart" width="42%" height="100%" class="b1PosCart">
+            <OverflowToolbar>
+              <Title text="Carrito" level="H5"/>
+              <ToolbarSpacer/>
+              <Button icon="sap-icon://sales-order"
+                text="Pedido/Cotiz."
+                type="Transparent"
+                tooltip="Traer Pedido o Cotización de SAP B1"
+                press=".onOpenSalesDoc"/>
+              <Button icon="sap-icon://customer"
+                text="{= ${pos>/customer/cardName} || 'Cliente' }"
+                type="Transparent"
+                press=".onSelectCustomer"/>
+            </OverflowToolbar>
+
+            <ScrollContainer height="100%" vertical="true" horizontal="false">
+              <Table id="cartTable" items="{pos>/cart}" growing="false" mode="None" fixedLayout="true" class="b1CartTable">
+                <columns>
+                  <Column width="36%" minScreenWidth="Phone" demandPopin="false"><Text text="Producto"/></Column>
+                  <Column width="22%" hAlign="Center" minScreenWidth="Phone"><Text text="Cant."/></Column>
+                  <Column width="20%" hAlign="End" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline"><Text text="P.Unit"/></Column>
+                  <Column width="20%" hAlign="End"><Text text="Total"/></Column>
+                  <Column width="8%"/>
+                </columns>
+                <items>
+                  <ColumnListItem>
+                    <cells>
+                      <Text text="{pos>description}" wrapping="true"/>
+                      <HBox alignItems="Center" justifyContent="Center" class="b1QtyControl">
+                        <Button icon="sap-icon://less" type="Transparent" class="b1QtyBtn"
+                          press=".onQtyMinus" tooltip="Quitar"/>
+                        <Text text="{pos>quantity}" textAlign="Center" class="b1QtyValue"/>
+                        <Button icon="sap-icon://add" type="Transparent" class="b1QtyBtn"
+                          press=".onQtyPlus" tooltip="Agregar"/>
+                      </HBox>
+                      <Text text="{path:'pos>unitPrice', formatter:'.fmtMoney'}" textAlign="End" wrapping="false"/>
+                      <Text text="{path:'pos>lineTotal', formatter:'.fmtMoney'}" textAlign="End" wrapping="false" class="b1CartLineTotal"/>
+                      <Button icon="sap-icon://decline" type="Transparent" press=".onRemoveLine" tooltip="Eliminar"/>
+                    </cells>
+                  </ColumnListItem>
+                </items>
+              </Table>
+            </ScrollContainer>
+
+            <VBox class="b1CartFooter">
+              <ObjectStatus
+                class="sapUiTinyMarginBottom"
+                visible="{= !!${pos>/baseSap/docNum} }"
+                text="{= (${pos>/baseSap/docType} === 'quotation' ? 'Cotización' : 'Pedido') + ' SAP #' + ${pos>/baseSap/docNum} }"
+                state="Information"
+                inverted="true"/>
+              <HBox justifyContent="SpaceBetween"><Label text="Subtotal"/><Text text="{path:'pos>/subtotal', formatter:'.fmtMoney'}"/></HBox>
+              <HBox justifyContent="SpaceBetween"><Label text="IVA"/><Text text="{path:'pos>/tax', formatter:'.fmtMoney'}"/></HBox>
+              <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiTinyMarginTop">
+                <Title text="Total" level="H5"/>
+                <Title text="{path:'pos>/total', formatter:'.fmtMoney'}" level="H3" class="b1Total"/>
+              </HBox>
+              <Button text="Cobrar" type="Emphasized" icon="sap-icon://money-bills"
+                press=".onCheckout" width="100%" class="sapUiSmallMarginTop"/>
+              <Button text="Limpiar carrito" type="Transparent" press=".onClearCart" width="100%"/>
+            </VBox>
+          </VBox>
+        </HBox>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

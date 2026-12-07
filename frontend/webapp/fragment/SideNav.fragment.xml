@@ -1,0 +1,37 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:customData="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+  <VBox class="posSideNav" width="240px" height="100%">
+    <HBox class="posBrand">
+      <VBox class="posBrandLogo" justifyContent="Center" alignItems="Center">
+        <Text text="B1" class="sapUiTinyMargin"/>
+      </VBox>
+      <VBox class="posBrandText" justifyContent="Center">
+        <Text text="POS SAP B1" class="sapUiTinyMarginBottom"/>
+        <Text text="Web Client Fiori"/>
+      </VBox>
+    </HBox>
+    <VBox class="sapUiSmallMarginTop">
+      <Button text="Inicio" icon="sap-icon://home" type="Transparent" class="posNavItem"
+        press=".onNav" customData:route="home" width="100%" textAlign="Begin"/>
+      <Button text="Punto de venta" icon="sap-icon://cart" type="Transparent" class="posNavItem"
+        press=".onNav" customData:route="pos" width="100%" textAlign="Begin"/>
+      <Button text="Apertura / Cierre caja" icon="sap-icon://money-bills" type="Transparent" class="posNavItem"
+        press=".onNav" customData:route="cash" width="100%" textAlign="Begin"/>
+      <Button text="Pago recibido" icon="sap-icon://payment-approval" type="Transparent" class="posNavItem"
+        press=".onNav" customData:route="payments" width="100%" textAlign="Begin"/>
+      <Button text="Devolución (NC)" icon="sap-icon://undo" type="Transparent" class="posNavItem"
+        press=".onNav" customData:route="returns" width="100%" textAlign="Begin"/>
+      <Button text="Apertura inventario" icon="sap-icon://inventory" type="Transparent" class="posNavItem"
+        press=".onNav" customData:route="inventory" width="100%" textAlign="Begin"/>
+      <Button text="Documentos" icon="sap-icon://documents" type="Transparent" class="posNavItem"
+        press=".onNav" customData:route="documents" width="100%" textAlign="Begin"/>
+    </VBox>
+    <ToolbarSpacer/>
+    <VBox class="sapUiSmallMargin">
+      <Text text="{app>/user/fullName}" class="sapUiTinyMarginBottom"/>
+      <Button text="Cerrar sesión" icon="sap-icon://log" type="Reject" press=".onLogout" width="100%"/>
+    </VBox>
+  </VBox>
+</core:FragmentDefinition>

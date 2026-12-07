@@ -1,0 +1,10 @@
+backend/pos-sap.exe
+backend/pos-sap
+backend/webapp/
+pos_sap.db
+*.db
+*.exe
+.env
+.idea/
+.vscode/
+node_modules/

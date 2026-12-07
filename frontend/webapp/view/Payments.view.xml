@@ -1,0 +1,61 @@
+<mvc:View
+  controllerName="pos.sap.controller.Payments"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:f="sap.ui.layout.form"
+  displayBlock="true" height="100%">
+  <Page title="Pago recibido" class="b1Page">
+    <content>
+      <VBox class="b1ContentPad">
+        <Panel headerText="Registrar pago (Incoming Payment)" backgroundDesign="Solid">
+          <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" columnsL="1">
+            <Label text="Factura abierta"/>
+            <Select id="openDocs" items="{pay>/openDocs}" change=".onDocChange" forceSelection="false" width="100%">
+              <core:Item key="{pay>id}" text="{pay>docNumber} · {pay>customerName} · Saldo {pay>balance}"/>
+            </Select>
+            <Label text="Cliente"/>
+            <Text text="{pay>/selectedCustomerName}"/>
+            <Label text="Monto a pagar"/>
+            <Input id="payAmount" type="Number"/>
+            <Label text="Recibido"/>
+            <Input id="payReceived" type="Number"/>
+            <Label text="Método"/>
+            <Select id="payMethod">
+              <core:Item key="cash" text="Efectivo"/>
+              <core:Item key="card" text="Tarjeta"/>
+              <core:Item key="transfer" text="Transferencia"/>
+            </Select>
+            <Label text="Referencia"/>
+            <Input id="payRef"/>
+          </f:SimpleForm>
+          <Button text="Registrar pago recibido" type="Emphasized" icon="sap-icon://payment-approval"
+            press=".onSavePayment" class="sapUiSmallMargin"/>
+        </Panel>
+
+        <Table items="{pay>/payments}" headerText="Pagos recientes" class="sapUiMediumMarginTop" sticky="ColumnHeaders,HeaderToolbar">
+          <columns>
+            <Column><Text text="Nº"/></Column>
+            <Column><Text text="Cliente"/></Column>
+            <Column><Text text="Factura"/></Column>
+            <Column><Text text="Método"/></Column>
+            <Column hAlign="End"><Text text="Monto"/></Column>
+            <Column><Text text="Fecha"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <cells>
+                <Text text="{pay>paymentNumber}"/>
+                <Text text="{pay>customerName}"/>
+                <Text text="{pay>docNumber}"/>
+                <Text text="{pay>paymentMethod}"/>
+                <Text text="{path:'pay>amount', formatter:'.fmtMoney'}" textAlign="End"/>
+                <Text text="{pay>paymentDate}"/>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

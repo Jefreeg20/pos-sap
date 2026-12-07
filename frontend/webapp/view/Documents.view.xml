@@ -1,0 +1,50 @@
+<mvc:View
+  controllerName="pos.sap.controller.Documents"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true" height="100%">
+  <Page title="Documentos" class="b1Page">
+    <customHeader>
+      <OverflowToolbar class="b1PageHeader">
+        <Title text="Documentos comerciales"/>
+        <ToolbarSpacer/>
+        <SegmentedButton selectedKey="all" selectionChange=".onFilter">
+          <items>
+            <SegmentedButtonItem key="all" text="Todos"/>
+            <SegmentedButtonItem key="invoice" text="Facturas"/>
+            <SegmentedButtonItem key="credit_note" text="Notas crédito"/>
+          </items>
+        </SegmentedButton>
+      </OverflowToolbar>
+    </customHeader>
+    <content>
+      <Table items="{doc>/list}" class="b1ContentPad" mode="None" sticky="ColumnHeaders,HeaderToolbar" growing="true" growingThreshold="30">
+        <columns>
+          <Column><Text text="Tipo"/></Column>
+          <Column><Text text="Nº"/></Column>
+          <Column><Text text="Cliente"/></Column>
+          <Column><Text text="Estado"/></Column>
+          <Column hAlign="End"><Text text="Total"/></Column>
+          <Column hAlign="End"><Text text="Saldo"/></Column>
+          <Column><Text text="Fecha"/></Column>
+          <Column width="7rem"><Text text=""/></Column>
+        </columns>
+        <items>
+          <ColumnListItem>
+            <cells>
+              <Text text="{= ${doc>docType} === 'invoice' ? 'Factura deudor' : 'Nota crédito' }"/>
+              <Text text="{doc>docNumber}"/>
+              <Text text="{doc>customerName}"/>
+              <ObjectStatus text="{doc>status}"
+                state="{= ${doc>status} === 'paid' ? 'Success' : (${doc>status} === 'open' ? 'Warning' : 'Error') }"/>
+              <Text text="{path:'doc>total', formatter:'.fmtMoney'}" textAlign="End"/>
+              <Text text="{path:'doc>balance', formatter:'.fmtMoney'}" textAlign="End"/>
+              <Text text="{doc>docDate}"/>
+              <Button text="Ticket" icon="sap-icon://print" type="Transparent" press=".onTicket"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>

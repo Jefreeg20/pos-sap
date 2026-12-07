@@ -1,0 +1,31 @@
+<mvc:View
+  controllerName="pos.sap.controller.Login"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  displayBlock="true"
+  height="100%">
+  <Page showHeader="false" class="b1LoginPage" backgroundDesign="Solid">
+    <content>
+      <FlexBox height="100%" width="100%" alignItems="Center" justifyContent="Center" wrap="Wrap">
+        <VBox class="b1LoginCard">
+          <HBox class="b1LoginBrand" alignItems="Center" wrap="Wrap">
+            <core:Icon src="sap-icon://sap-logo-shape" size="2rem" color="#0070f2" class="sapUiSmallMarginEnd"/>
+            <VBox>
+              <Title text="SAP Business One" level="H2" titleStyle="H4"/>
+              <Text text="POS Web Client" class="sapUiTinyMarginTop"/>
+            </VBox>
+          </HBox>
+          <VBox class="sapUiMediumMargin">
+            <Label text="Usuario" labelFor="user" required="true"/>
+            <Input id="user" value="cajero1" placeholder="Usuario" width="100%"/>
+            <Label text="Contraseña" labelFor="pass" required="true" class="sapUiSmallMarginTop"/>
+            <Input id="pass" type="Password" value="pos123" width="100%" submit=".onLogin"/>
+            <Button text="Iniciar sesión" type="Emphasized" class="sapUiMediumMarginTop" width="100%" press=".onLogin"/>
+            <MessageStrip text="Demo: cajero1 / admin · clave pos123" type="Information" showIcon="true" class="sapUiSmallMarginTop"/>
+          </VBox>
+        </VBox>
+      </FlexBox>
+    </content>
+  </Page>
+</mvc:View>

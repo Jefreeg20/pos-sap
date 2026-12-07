@@ -1,0 +1,15 @@
+.env
+*.db
+*.exe
+*.pdf
+*.png
+.git
+.idea
+.vscode
+node_modules
+backend/tools
+backend/pos-sap.exe
+backend/pos-sap
+pos_sap.db
+2.pdf
+"sap bq.png"

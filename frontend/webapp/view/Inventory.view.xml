@@ -1,0 +1,63 @@
+<mvc:View
+  controllerName="pos.sap.controller.Inventory"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  displayBlock="true" height="100%">
+  <Page title="Apertura de inventario" class="b1Page">
+    <customHeader>
+      <OverflowToolbar class="b1PageHeader">
+        <Title text="Apertura de inventario"/>
+        <ToolbarSpacer/>
+        <Select id="whSelect" items="{inv>/warehouses}" selectedKey="1" change=".onWhChange" width="14rem">
+          <core:Item key="{inv>id}" text="{inv>code} — {inv>name}"/>
+        </Select>
+        <Button text="Guardar apertura" type="Emphasized" icon="sap-icon://save" press=".onSaveOpening" class="sapUiTinyMarginBegin"/>
+      </OverflowToolbar>
+    </customHeader>
+    <content>
+      <VBox class="b1ContentPad">
+        <MessageStrip text="Defina cantidades iniciales. Al guardar se actualiza el stock del almacén (estilo Goods Receipt / Opening Balance)."
+          type="Information" showIcon="true"/>
+        <Table items="{inv>/items}" growing="true" growingThreshold="50" class="sapUiSmallMarginTop" sticky="ColumnHeaders">
+          <columns>
+            <Column><Text text="SKU"/></Column>
+            <Column><Text text="Producto"/></Column>
+            <Column hAlign="End"><Text text="Stock actual"/></Column>
+            <Column hAlign="Center" width="9rem"><Text text="Nueva cantidad"/></Column>
+            <Column hAlign="End"><Text text="Costo"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <cells>
+                <Text text="{inv>sku}"/>
+                <Text text="{inv>name}"/>
+                <ObjectNumber number="{inv>quantity}" state="{= ${inv>quantity} &lt; 10 ? 'Error' : 'Success' }"/>
+                <StepInput value="{inv>newQty}" min="0" step="1" width="7rem"/>
+                <Text text="{path:'inv>unitCost', formatter:'.fmtMoney'}" textAlign="End"/>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+        <Table items="{inv>/openings}" headerText="Aperturas registradas" class="sapUiMediumMarginTop">
+          <columns>
+            <Column><Text text="Nº"/></Column>
+            <Column><Text text="Almacén"/></Column>
+            <Column><Text text="Usuario"/></Column>
+            <Column><Text text="Fecha"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <cells>
+                <Text text="{inv>docNumber}"/>
+                <Text text="{inv>warehouseName}"/>
+                <Text text="{inv>userName}"/>
+                <Text text="{inv>createdAt}"/>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

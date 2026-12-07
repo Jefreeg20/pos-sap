@@ -1,0 +1,84 @@
+<mvc:View
+  controllerName="pos.sap.controller.Cash"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:f="sap.ui.layout.form"
+  displayBlock="true" height="100%">
+  <Page title="Apertura y cierre de caja" class="b1Page">
+    <customHeader>
+      <OverflowToolbar class="b1PageHeader">
+        <Title text="Apertura / Cierre de caja"/>
+        <ToolbarSpacer/>
+        <ObjectStatus text="{= ${app>/cashSession} ? 'Abierta' : 'Cerrada' }"
+          state="{= ${app>/cashSession} ? 'Success' : 'Error' }" inverted="true"/>
+      </OverflowToolbar>
+    </customHeader>
+    <content>
+      <VBox class="b1ContentPad">
+        <MessageStrip
+          text="{= ${app>/cashSession} ? ('Caja: ' + ${app>/cashSession/registerName} + ' · Apertura CLP ' + ${app>/cashSession/openingAmount} + ' · ' + ${app>/cashSession/userName}) : 'No hay sesión abierta. Abra caja para vender.' }"
+          type="{= ${app>/cashSession} ? 'Success' : 'Warning' }" showIcon="true" class="sapUiTinyMarginBottom"/>
+
+        <HBox wrap="Wrap" class="sapUiSmallMarginTop" width="100%" renderType="Bare">
+          <Panel headerText="Abrir caja" width="auto" class="sapUiSmallMarginEnd sapUiTinyMarginBottom" backgroundDesign="Solid">
+            <layoutData>
+              <FlexItemData growFactor="1" baseSize="100%" minWidth="16rem" maxWidth="28rem"/>
+            </layoutData>
+            <f:SimpleForm editable="true" layout="ColumnLayout" columnsM="1" columnsL="1">
+              <Label text="Caja"/>
+              <Select id="registerSelect" items="{cash>/registers}" selectedKey="{cash>/registerId}" width="100%">
+                <core:Item key="{cash>id}" text="{cash>code} — {cash>name}"/>
+              </Select>
+              <Label text="Monto apertura"/>
+              <Input id="openAmount" type="Number" value="100.00"/>
+              <Label text="Notas"/>
+              <Input id="openNotes"/>
+            </f:SimpleForm>
+            <Button text="Abrir caja" type="Emphasized" icon="sap-icon://unlocked" press=".onOpenCash" class="sapUiSmallMargin"/>
+          </Panel>
+
+          <Panel headerText="Cerrar caja" width="auto" class="sapUiTinyMarginBottom" backgroundDesign="Solid">
+            <layoutData>
+              <FlexItemData growFactor="1" baseSize="100%" minWidth="16rem" maxWidth="28rem"/>
+            </layoutData>
+            <f:SimpleForm editable="true" layout="ColumnLayout" columnsM="1" columnsL="1">
+              <Label text="Monto contado"/>
+              <Input id="closeAmount" type="Number" value="0"/>
+              <Label text="Notas"/>
+              <Input id="closeNotes"/>
+            </f:SimpleForm>
+            <Button text="Cerrar caja" type="Reject" icon="sap-icon://locked" press=".onCloseCash" class="sapUiSmallMargin"/>
+          </Panel>
+        </HBox>
+
+        <Table items="{cash>/sessions}" headerText="Historial de sesiones" class="sapUiMediumMarginTop" sticky="ColumnHeaders,HeaderToolbar">
+          <columns>
+            <Column width="4rem"><Text text="ID"/></Column>
+            <Column><Text text="Caja"/></Column>
+            <Column><Text text="Usuario"/></Column>
+            <Column><Text text="Estado"/></Column>
+            <Column hAlign="End"><Text text="Apertura"/></Column>
+            <Column hAlign="End"><Text text="Esperado"/></Column>
+            <Column hAlign="End"><Text text="Cierre"/></Column>
+            <Column hAlign="End"><Text text="Dif."/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <cells>
+                <Text text="{cash>id}"/>
+                <Text text="{cash>registerName}"/>
+                <Text text="{cash>userName}"/>
+                <ObjectStatus text="{cash>status}" state="{= ${cash>status} === 'open' ? 'Success' : 'None' }"/>
+                <Text text="{path:'cash>openingAmount', formatter:'.fmtMoney'}" textAlign="End"/>
+                <Text text="{path:'cash>expectedAmount', formatter:'.fmtMoney'}" textAlign="End"/>
+                <Text text="{path:'cash>closingAmount', formatter:'.fmtMoney'}" textAlign="End"/>
+                <Text text="{path:'cash>differenceAmount', formatter:'.fmtMoney'}" textAlign="End"/>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

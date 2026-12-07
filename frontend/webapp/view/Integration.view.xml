@@ -1,0 +1,73 @@
+<mvc:View
+  controllerName="pos.sap.controller.Integration"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  displayBlock="true" height="100%">
+  <Page title="Integración SAP B1" class="b1Page">
+    <customHeader>
+      <OverflowToolbar class="b1PageHeader">
+        <Title text="Integración · Service Layer"/>
+        <ToolbarSpacer/>
+        <ObjectStatus
+          text="{= ${b1>/status/enabled} ? (${b1>/status/loggedIn} ? 'Conectado' : 'Configurado') : 'Deshabilitado' }"
+          state="{= ${b1>/status/enabled} ? 'Success' : 'Warning' }"
+          inverted="true"/>
+      </OverflowToolbar>
+    </customHeader>
+    <content>
+      <VBox class="b1ContentPad">
+        <MessageStrip
+          text="URL típica: https://servidor:50000/b1s/v1. Al vender, el POS postea Factura, Pago y Nota crédito en SAP B1."
+          type="Information" showIcon="true"/>
+
+        <Panel headerText="Conexión Service Layer" class="sapUiSmallMarginTop" backgroundDesign="Solid">
+          <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" columnsL="2" columnsM="1">
+            <Label text="Activo"/><Switch state="{b1>/settings/enabled}"/>
+            <Label text="URL Base"/><Input value="{b1>/settings/baseUrl}" placeholder="https://sap-server:50000/b1s/v1"/>
+            <Label text="Company DB"/><Input value="{b1>/settings/companyDB}" placeholder="SBODEMOCL"/>
+            <Label text="Usuario"/><Input value="{b1>/settings/userName}"/>
+            <Label text="Contraseña"/><Input type="Password" value="{b1>/settings/password}" placeholder="(vacío = no cambiar)"/>
+            <Label text="Almacén"/><Input value="{b1>/settings/warehouse}" placeholder="01"/>
+            <Label text="TaxCode"/><Input value="{b1>/settings/taxCode}" placeholder="IVA"/>
+            <Label text="Cuenta efectivo"/><Input value="{b1>/settings/cashAccount}"/>
+            <Label text="Cuenta tarjeta"/><Input value="{b1>/settings/cardAccount}"/>
+            <Label text="Cuenta transferencia"/><Input value="{b1>/settings/transferAccount}"/>
+            <Label text="TLS inseguro"/><Switch state="{b1>/settings/insecureTLS}"/>
+          </f:SimpleForm>
+          <OverflowToolbar class="sapUiSmallMargin">
+            <Button text="Guardar" type="Emphasized" icon="sap-icon://save" press=".onSave"/>
+            <Button text="Probar" icon="sap-icon://connected" press=".onTest"/>
+            <ToolbarSpacer/>
+            <Button text="Sync Items" icon="sap-icon://product" press=".onSyncItems"/>
+            <Button text="Sync Clientes" icon="sap-icon://customer" press=".onSyncCustomers"/>
+            <Button text="Sync todo" icon="sap-icon://synchronize" press=".onSyncAll"/>
+          </OverflowToolbar>
+        </Panel>
+
+        <Panel headerText="Estado" class="sapUiSmallMarginTop" backgroundDesign="Translucent">
+          <Text text="{= ${b1>/status/lastError} || 'Sin errores' }" class="sapUiSmallMargin"/>
+        </Panel>
+
+        <Table items="{b1>/logs}" headerText="Log de sincronización" class="sapUiMediumMarginTop">
+          <columns>
+            <Column width="4rem"><Text text="OK"/></Column>
+            <Column width="10rem"><Text text="Acción"/></Column>
+            <Column><Text text="Mensaje"/></Column>
+            <Column width="12rem"><Text text="Fecha"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <cells>
+                <ObjectStatus text="{= ${b1>ok} ? 'Sí' : 'No' }" state="{= ${b1>ok} ? 'Success' : 'Error' }"/>
+                <Text text="{b1>action}"/>
+                <Text text="{b1>message}"/>
+                <Text text="{b1>createdAt}"/>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

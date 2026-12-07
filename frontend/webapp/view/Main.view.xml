@@ -1,0 +1,63 @@
+<mvc:View
+  controllerName="pos.sap.controller.Main"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:tnt="sap.tnt"
+  displayBlock="true"
+  height="100%">
+  <tnt:ToolPage id="toolPage" class="sapUiSizeCompact b1ToolPage" sideExpanded="true">
+    <tnt:header>
+      <f:ShellBar
+        id="shellBar"
+        title="SAP Business One"
+        secondTitle="POS Web Client"
+        homeIcon="sap-icon://home"
+        homeIconPressed=".onHome"
+        showMenuButton="true"
+        menuButtonPressed=".onToggleSide"
+        showCopilot="false"
+        showSearch="false"
+        showNotifications="false"
+        showProductSwitcher="false">
+        <f:additionalContent>
+          <ObjectStatus
+            class="sapUiTinyMarginEnd"
+            text="{app>/b1Live/label}"
+            state="{app>/b1Live/state}"
+            inverted="true"/>
+        </f:additionalContent>
+        <f:profile>
+          <Avatar
+            initials="{app>/user/initials}"
+            displaySize="XS"
+            press=".onProfilePress"/>
+        </f:profile>
+      </f:ShellBar>
+    </tnt:header>
+
+    <tnt:sideContent>
+      <tnt:SideNavigation id="sideNav" expanded="true" itemSelect=".onNavSelect">
+        <tnt:NavigationList>
+          <tnt:NavigationListItem text="Inicio" icon="sap-icon://home" key="home"/>
+          <tnt:NavigationListItem text="Punto de venta" icon="sap-icon://cart-3" key="pos"/>
+          <tnt:NavigationListItem text="Caja" icon="sap-icon://money-bills" key="cash"/>
+          <tnt:NavigationListItem text="Pagos" icon="sap-icon://payment-approval" key="payments"/>
+          <tnt:NavigationListItem text="Devoluciones" icon="sap-icon://undo" key="returns"/>
+          <tnt:NavigationListItem text="Inventario" icon="sap-icon://product" key="inventory"/>
+          <tnt:NavigationListItem text="Documentos" icon="sap-icon://documents" key="documents"/>
+          <tnt:NavigationListItem text="Integración B1" icon="sap-icon://connected" key="integration"/>
+        </tnt:NavigationList>
+        <tnt:fixedItem>
+          <tnt:NavigationList>
+            <tnt:NavigationListItem text="Cerrar sesión" icon="sap-icon://log" key="logout"/>
+          </tnt:NavigationList>
+        </tnt:fixedItem>
+      </tnt:SideNavigation>
+    </tnt:sideContent>
+
+    <tnt:mainContents>
+      <NavContainer id="mainNav" class="b1MainContent"/>
+    </tnt:mainContents>
+  </tnt:ToolPage>
+</mvc:View>
